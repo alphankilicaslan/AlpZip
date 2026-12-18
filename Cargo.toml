@@ -1,6 +1,6 @@
 [package]
 name = "alpzip"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 authors = ["Alphan Kılıçaslan"]
 description = "AlpZip - hızlı arşiv aracı ve hızlı dosya kopyalayıcı"

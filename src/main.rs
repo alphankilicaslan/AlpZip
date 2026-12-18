@@ -59,6 +59,13 @@ fn real_main(args: &[String]) -> i32 {
             0
         }
         "--bench" => bench::run(),
+        // Gizli: çökme kalkanı testi (panik / yerel erişim ihlali)
+        "--crash-test" => {
+            if args.get(1).map(|s| s.as_str()) == Some("native") {
+                unsafe { std::ptr::write_volatile(std::ptr::null_mut::<u32>(), 1) };
+            }
+            panic!("crash-test paniği");
+        }
         "--extract" => cli_extract(&args[1..]),
         "--compress" => cli_compress(&args[1..]),
         "--copy" => cli_copy(&args[1..]),
