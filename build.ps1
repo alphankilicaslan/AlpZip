@@ -13,7 +13,7 @@ Set-Location $PSScriptRoot
 if ($Version -ne "") {
     if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Sürüm biçimi 1.2.3 olmalı: $Version" }
     $toml = Get-Content -Raw -Encoding UTF8 "Cargo.toml"
-    $new = [regex]::Replace($toml, '(?m)^version = "[^"]+"', "version = `"$Version`"", 1)
+    $new = ([regex]'(?m)^version = "[^"]+"').Replace($toml, "version = `"$Version`"", 1)  # yalnizca [package] surumu
     [IO.File]::WriteAllText("$PSScriptRoot\Cargo.toml", $new, (New-Object Text.UTF8Encoding $false))
     Write-Host "Sürüm $Version olarak ayarlandı."
 }
