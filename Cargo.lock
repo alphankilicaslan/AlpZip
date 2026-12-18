@@ -41,7 +41,7 @@ dependencies = [
 
 [[package]]
 name = "alpzip"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "alp_common_rs",
  "bzip2",

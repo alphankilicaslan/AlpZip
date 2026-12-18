@@ -135,6 +135,12 @@ fn cmd_register() -> i32 {
         Ok(()) => {
             alp_common::log::info("REGISTER", "kayıt tamam");
             out("AlpZip kaydedildi (HKCU). Ayarlar'da varsayılan uygulamayı seçin.");
+            // Oyun koruması / sessiz kurulum: tam ekran oyun açıkken veya --quiet ile pencere açma.
+            let quiet = std::env::args().any(|a| a == "--quiet") || alp_common::game::is_fullscreen_active();
+            if quiet {
+                alp_common::toast::show("AlpZip kuruldu", "Sağ tık menüsü hazır. .zip'i AlpZip ile açmak için: Ayarlar > Varsayılan uygulamalar > AlpZip.", None);
+                return 0;
+            }
             shell::open_default_apps_settings();
             ui::message_box(
                 "AlpZip - Kayıt tamamlandı",
